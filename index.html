@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RNG Cosmetics Arena</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background">
+    <div class="stars"></div>
+    <div class="stars small"></div>
+    <div class="stars faint"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="logo">
+      <span class="flare"></span>
+      <div>
+        <strong>RNG Cosmetics Arena</strong>
+        <small>Roll. Trade. Gamble. Collect them all.</small>
+      </div>
+    </div>
+    <div class="user-panel" id="topUserPanel"></div>
+  </header>
+
+  <main>
+    <section id="authScreen" class="page-panel">
+      <div class="glass-card auth-card">
+        <h1>Welkom Agent</h1>
+        <p>Maak een account of log in om je collectie te beheren en te rollen.</p>
+
+        <div class="auth-forms">
+          <form id="loginForm" class="auth-form">
+            <h2>Login</h2>
+            <label>Gebruikersnaam<input type="text" id="loginUser" autocomplete="username" required /></label>
+            <label>Wachtwoord<input type="password" id="loginPass" autocomplete="current-password" required /></label>
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+
+          <form id="registerForm" class="auth-form">
+            <h2>Register</h2>
+            <label>Gebruikersnaam<input type="text" id="registerUser" autocomplete="username" required /></label>
+            <label>Wachtwoord<input type="password" id="registerPass" autocomplete="new-password" required /></label>
+            <button type="submit" class="btn btn-secondary">Maak account</button>
+          </form>
+        </div>
+        <p class="hint">Admin account: <strong>admin12</strong> / <strong>admin12</strong></p>
+      </div>
+    </section>
+
+    <section id="dashboard" class="page-panel hidden">
+      <div class="dashboard-shell">
+        <aside class="sidebar">
+          <div class="sidebar-block">
+            <h3>Menu</h3>
+            <button class="tab-btn active" data-tab="roll">Roll</button>
+            <button class="tab-btn" data-tab="profile">Profile</button>
+            <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+            <button class="tab-btn" data-tab="inventory">Inventory</button>
+            <button class="tab-btn" data-tab="shop">Shop</button>
+            <button class="tab-btn" data-tab="trade">Trade</button>
+            <button class="tab-btn" data-tab="gamble">Gamble</button>
+            <button class="tab-btn hidden" data-tab="admin" id="adminTab">Admin</button>
+          </div>
+          <div class="sidebar-block stats-block">
+            <h3>Stats</h3>
+            <div class="stat"><span>Gebruiker</span><strong id="statUser">-</strong></div>
+            <div class="stat"><span>Coins</span><strong id="statCoins">0</strong></div>
+            <div class="stat"><span>Rolls</span><strong id="statRolls">0</strong></div>
+            <div class="stat"><span>Collecties</span><strong id="statItems">0</strong></div>
+          </div>
+          <button class="btn btn-danger" id="logoutBtn">Log uit</button>
+        </aside>
+
+        <div class="content-panel">
+          <div class="tab-panel" id="tab-roll">
+            <div class="panel-header">
+              <div>
+                <h2>Roll</h2>
+                <p>Elke roll geeft één uniek cosmetic item uit duizenden mogelijkheden.</p>
+              </div>
+              <div class="panel-action">
+                <span class="info-pill">Kosten: 100 coins</span>
+                <button class="btn btn-primary" id="rollBtn">Roll</button>
+              </div>
+            </div>
+
+            <div class="roll-card" id="rollResult">
+              <div class="roll-overlay"></div>
+              <div class="roll-burst"></div>
+              <div class="item-badge" id="resultRarity">Ready</div>
+              <h3 id="resultName">Klik op Roll om te beginnen</h3>
+              <p id="resultDesc">Elke cosmetic heeft een kans tussen 1/100 en zelfs 0,01/1000 voor de ultieme zeldzaamheid.</p>
+            </div>
+
+            <div class="history-panel">
+              <h3>Laatste rolls</h3>
+              <div id="rollHistory" class="history-grid"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel hidden" id="tab-profile">
+            <div class="panel-header">
+              <div>
+                <h2>Profile</h2>
+                <p>Je personal card, collector stats en je beste cosmetics om te flexen.</p>
+              </div>
+            </div>
+            <div class="player-card glass-card profile-card">
+              <div class="card-header">
+                <div>
+                  <h3>Flex Card</h3>
+                  <p id="playerSubtitle">Bekijk je beste cosmetics en competitievoortgang.</p>
+                </div>
+                <div class="score-pill" id="playerScore">0 punten</div>
+              </div>
+              <div class="player-body">
+                <div class="profile-line">
+                  <div class="profile-stat">
+                    <span>Top items</span>
+                    <strong id="profileTopCount">0</strong>
+                  </div>
+                  <div class="profile-stat">
+                    <span>Zeldzaamscore</span>
+                    <strong id="profileScoreHighlight">0</strong>
+                  </div>
+                  <div class="profile-stat">
+                    <span>Rank</span>
+                    <strong id="profileRank">#0</strong>
+                  </div>
+                </div>
+                <div id="playerTopItems" class="flex-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel hidden" id="tab-leaderboard">
+            <div class="panel-header">
+              <div>
+                <h2>Leaderboard</h2>
+                <p>Speel om hoger te komen binnen de Collector Clash.</p>
+              </div>
+            </div>
+            <div class="leaderboard-card glass-card">
+              <h3>Top spelers</h3>
+              <p>De lokale beste scores worden hier bijgehouden.</p>
+              <div id="leaderboardList" class="leaderboard-list"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel hidden" id="tab-inventory">
+            <div class="panel-header">
+              <div>
+                <h2>Inventory</h2>
+                <p>Je waardevolle collectie van cosmetics en collectables.</p>
+              </div>
+            </div>
+            <div id="inventoryGrid" class="inventory-grid"></div>
+          </div>
+
+          <div class="tab-panel hidden" id="tab-shop">
+            <div class="panel-header">
+              <div>
+                <h2>Shop</h2>
+                <p>Koop bundles, upgrades en exclusieve boosters.</p>
+              </div>
+            </div>
+            <div class="shop-grid" id="shopGrid"></div>
+          </div>
+
+          <div class="tab-panel hidden" id="tab-trade">
+            <div class="panel-header">
+              <div>
+                <h2>Trade</h2>
+                <p>Maak een aanbod of accepteer een ruil van een andere speler.</p>
+              </div>
+            </div>
+            <div class="trade-panel">
+              <div class="trade-form glass-card">
+                <h3>Maak een trade-aanbod</h3>
+                <label>Item<select id="tradeItemSelect"></select></label>
+                <label>Prijs (coins)<input type="number" id="tradePrice" value="200" min="50" /></label>
+                <label>Opmerking<input type="text" id="tradeNote" placeholder="bijv. zeldzame set" /></label>
+                <button class="btn btn-primary" id="createTradeBtn">Plaats aanbod</button>
+              </div>
+              <div class="trade-list glass-card">
+                <h3>Openstaande aanbiedingen</h3>
+                <div id="tradeOffers"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel hidden" id="tab-gamble">
+            <div class="panel-header">
+              <div>
+                <h2>Gamble</h2>
+                <p>Durf jij op een paar kansrijke spins? Win tot 5x je inleg.</p>
+              </div>
+            </div>
+            <div class="gamble-shell glass-card">
+              <label>Inzet (coins)<input type="number" id="gambleAmount" value="200" min="50" /></label>
+              <div class="gamble-options">
+                <button class="btn btn-secondary" id="gambleSafeBtn">Safe Flip (1.8x)</button>
+                <button class="btn btn-primary" id="gambleRiskBtn">High Risk (5x)</button>
+              </div>
+              <div class="gamble-result" id="gambleResult">Resultaat verschijnt hier.</div>
+            </div>
+          </div>
+
+          <div class="tab-panel hidden" id="tab-admin">
+            <div class="panel-header">
+              <div>
+                <h2>Admin Control</h2>
+                <p>Beheer spelers, beloningen en de globale markt.</p>
+              </div>
+            </div>
+            <div class="admin-grid">
+              <div class="glass-card admin-panel">
+                <h3>Spelersbeheer</h3>
+                <div id="adminUsers"></div>
+              </div>
+              <div class="glass-card admin-panel">
+                <h3>Openstaande trades</h3>
+                <div id="adminTrades"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="roll-stage hidden" id="rollStage">
+    <div class="roll-stage-bg"></div>
+    <div class="roll-stage-cards" id="rollCards"></div>
+    <div class="roll-stage-info">
+      <span>Collector Clash</span>
+      <strong>Bevrijd de ultieme cosmetic</strong>
+    </div>
+  </div>
+  <footer class="footer">© RNG Cosmetics Arena — behoud je login automatisch via je browser.</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
